@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tres capas del pasado</title>
+<meta name="claude:search" content="A Spanish practice page where students choose between the preterite, imperfect, and pluperfect for 20 short sentences, then translate 10 English sentences into Spanish, then build a Cinderella story one sentence at a time, with instant feedback after each answer. Verbs are color-coded by role: background, events, and backstory. Similar to a grammar quiz or drill for Spanish 3.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f5f7fa;--ink:#1c2333;--mute:#5a6479;--card:#fff;--line:#d6dce8;
+--pf:#9a4a06;--pb:#fdf0dc;--if:#17538f;--ib:#e2eefb;--hf:#62359f;--hb:#eee6fa;--ok:#1f7a45;--no:#b3261e;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151c;--ink:#e8ebf2;--mute:#a0a9bd;--card:#1b2030;--line:#2f3649;
+--pf:#f0b45a;--pb:#3a2c14;--if:#7db4ee;--ib:#172a44;--hf:#bf9cf0;--hb:#2d2145;--ok:#5fcf8e;--no:#ff8a80}}
+:root[data-theme="dark"]{--bg:#12151c;--ink:#e8ebf2;--mute:#a0a9bd;--card:#1b2030;--line:#2f3649;
+--pf:#f0b45a;--pb:#3a2c14;--if:#7db4ee;--ib:#172a44;--hf:#bf9cf0;--hb:#2d2145;--ok:#5fcf8e;--no:#ff8a80}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:640px;margin:0 auto;padding:24px 18px 48px}
+h1{font:600 2rem/1.15 Georgia,"Iowan Old Style",serif;margin:0 0 4px}
+.sub{color:var(--mute);margin:0 0 20px}
+.legend{display:grid;gap:8px;margin-bottom:24px}
+.chip{border-radius:8px;padding:8px 12px;font-size:.92rem}
+.chip b{display:block}
+.P{background:var(--pb);color:var(--pf)}.I{background:var(--ib);color:var(--if)}.H{background:var(--hb);color:var(--hf)}
+.bar{display:flex;justify-content:space-between;color:var(--mute);font-size:.9rem;margin-bottom:8px}
+.track{height:6px;background:var(--line);border-radius:3px;margin-bottom:20px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--ink);width:0;transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 20px}
+.sent{font:1.35rem/1.5 Georgia,"Iowan Old Style",serif;margin:0 0 20px}
+.blank{display:inline-block;min-width:5.5em;border-bottom:2px solid var(--mute);text-align:center;font:italic .9rem system-ui,sans-serif;color:var(--mute);padding:0 4px}
+.blank.done{font:inherit;font-weight:600;border-bottom-color:currentColor;padding:0 6px;border-radius:4px 4px 0 0}
+.opts{display:grid;gap:10px}
+.opt{font:inherit;font-size:1.05rem;text-align:left;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt:focus-visible,.next:focus-visible{outline:3px solid var(--if);outline-offset:2px}
+.opt.bad{border-color:var(--no);color:var(--mute);text-decoration:line-through;cursor:default}
+.opt.good{border-color:var(--ok);background:var(--card);font-weight:600}
+.fb{margin-top:16px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);font-size:.98rem}
+.fb.ok{border-color:var(--ok)}.fb.no{border-color:var(--no)}
+.fb strong{display:block;margin-bottom:2px}
+.fb.ok strong{color:var(--ok)}.fb.no strong{color:var(--no)}
+.next,.again{margin-top:16px;font:inherit;font-weight:600;padding:11px 20px;border-radius:10px;border:0;background:var(--ink);color:var(--bg);cursor:pointer}
+.score{font:600 2.4rem/1 Georgia,serif;margin:0 0 6px}
+.miss{margin:14px 0 0;padding:0;list-style:none}
+.miss li{padding:10px 0;border-top:1px solid var(--line);font-family:Georgia,serif}
+.miss span{display:block;font:.88rem system-ui,sans-serif;color:var(--mute)}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tab{flex:1;font:inherit;font-weight:600;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--mute);cursor:pointer}
+.tab[aria-selected="true"]{border-color:var(--ink);color:var(--ink)}
+.tab:focus-visible,.key:focus-visible,#ta:focus-visible,.link:focus-visible{outline:3px solid var(--if);outline-offset:2px}
+#ta{width:100%;box-sizing:border-box;font:1.1rem Georgia,serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.key{font:inherit;min-width:36px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer}
+.note{color:var(--mute);font-size:.92rem;margin:-8px 0 14px}
+.vl{margin:6px 0;padding:0;list-style:none}.vl li{margin:6px 0}
+.model{font-family:Georgia,serif;font-weight:600;margin:8px 0 0}
+.link{font:inherit;background:none;border:0;color:var(--if);text-decoration:underline;cursor:pointer;padding:0}
+.again{margin-right:8px}
+.lrow{margin:0 0 14px}.lq{font:1.05rem Georgia,serif;margin:0 0 6px}.lb{display:flex;flex-wrap:wrap;gap:8px}
+.lbtn{font:inherit;font-size:.95rem;padding:8px 12px;border:1.5px solid transparent;border-radius:8px;cursor:pointer}
+.lbtn:focus-visible{outline:3px solid var(--if);outline-offset:2px}
+.lbtn.bad{opacity:.45;text-decoration:line-through;cursor:default}
+.lbtn.good{border-color:currentColor;font-weight:700}
+.lbtn:disabled:not(.good):not(.bad){opacity:.4;cursor:default}
+.lfb{margin:6px 0 0;font-size:.92rem;color:var(--mute)}
+.story{margin-top:20px;padding:6px 0 6px 18px;border-left:4px solid var(--line);font:1.1rem/1.8 Georgia,"Iowan Old Style",serif}
+.story h2{font:600 .95rem system-ui,sans-serif;color:var(--mute);margin:0 0 8px}
+.v{padding:1px 5px;border-radius:4px;font-weight:600}
+@media (prefers-reduced-motion:reduce){.track i{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Tres capas del pasado</h1>
+<p class="sub">Part 1: choose the verb form that fits. Part 2: translate sentences. Part 3: build a story. Think about which layer of the story each verb belongs to.</p>
+<div class="legend">
+<div class="chip I"><b>Background: imperfecto</b>the scene, habits, actions in progress</div>
+<div class="chip P"><b>Events: pretérito</b>what happened, one thing after another</div>
+<div class="chip H"><b>Backstory: pluscuamperfecto</b>what had already happened before the story’s events</div>
+</div>
+<div class="tabs"><button class="tab" id="tab1" aria-selected="true">Part 1: Choose</button><button class="tab" id="tab2" aria-selected="false">Part 2: Translate</button><button class="tab" id="tab3" aria-selected="false">Part 3: Story</button></div>
+<div id="app"></div>
+</main>
+<script>
+const T={
+P:["Events","pretérito","Preterite is for completed events that move the story forward."],
+I:["Background","imperfecto","Imperfect is for background: scenes, habits, and actions already in progress."],
+H:["Backstory","pluscuamperfecto","Pluperfect (había + participle) is for backstory: something that had already happened before the main events."]};
+// [sentence, infinitive, preterite, imperfect, pluperfect, answer, clue, reason]
+const Q=[
+["Eran las ocho de la noche y ___ mucho frío.","hacer","hizo","hacía","había hecho","I","Eran las ocho","the weather sets the scene, so it is background."],
+["De repente, el perro ___ y todos nos despertamos.","ladrar","ladró","ladraba","había ladrado","P","de repente","de repente signals a sudden event."],
+["Cuando llegué a casa, mi hermano ya ___ la cena.","preparar","preparó","preparaba","había preparado","H","ya","ya shows it was finished before I arrived."],
+["Cuando llegué a casa, mi hermano ___ la cena.","preparar","preparó","preparaba","había preparado","I","there is no ya this time","he was in the middle of cooking when I arrived."],
+["Cuando llegué a casa, mi hermano ___ la puerta y me dijo hola.","abrir","abrió","abría","había abierto","P","y me dijo hola","opening the door and saying hello are events, one after another."],
+["Mi abuela siempre ___ pan los domingos.","hacer","hizo","hacía","había hecho","I","siempre","siempre points to a habit."],
+["Anoche no pude entrar porque la tienda ya ___.","cerrar","cerró","cerraba","había cerrado","H","ya","the store closed before I got there."],
+["Ayer Ana ___ al cine con sus amigos.","ir","fue","iba","había ido","P","ayer","one completed trip yesterday is an event."],
+["Cuando era niño, yo ___ al parque todos los días.","ir","fui","iba","había ido","I","todos los días","a repeated habit in the past is background."],
+["Quería llamar a Pedro, pero él ya ___ de la ciudad.","salir","salió","salía","había salido","H","ya","he left before I wanted to call."],
+["Mientras yo ___ la tarea, mi madre veía la tele.","hacer","hice","hacía","había hecho","I","mientras","two actions were in progress at the same time."],
+["El lunes, Luis ___ el examen y salió contento.","terminar","terminó","terminaba","había terminado","P","y salió","finishing and leaving are events in a chain."],
+["Yo no tenía hambre porque ya ___ en la escuela.","comer","comí","comía","había comido","H","ya","eating happened before the moment we are describing."],
+["Ella estaba nerviosa porque nunca ___ en avión.","viajar","viajó","viajaba","había viajado","H","nunca","it had never happened before that moment."],
+["Era un sábado de verano y los niños ___ en el jardín.","jugar","jugaron","jugaban","habían jugado","I","Era un sábado","this sets the scene with an action in progress."],
+["Ayer por la mañana, mi tío nos ___ una sorpresa.","dar","dio","daba","había dado","P","ayer por la mañana","one specific, completed event."],
+["Cuando vi a Marta, ella ___ un libro en la biblioteca.","leer","leyó","leía","había leído","I","Cuando vi a Marta","she was in the middle of reading when I saw her."],
+["Cuando llegamos al cine, la película ya ___.","empezar","empezó","empezaba","había empezado","H","ya","the movie started before we arrived."],
+["Mientras caminaba a la escuela, yo ___ un accidente.","ver","vi","veía","había visto","P","Mientras caminaba","seeing the accident is an event that interrupted the walking."],
+["No encontré mi mochila porque mi amigo la ___ en su casa.","dejar","dejó","dejaba","había dejado","H","porque","my friend left it there before I started looking."]
+];
+const app=document.getElementById("app");
+let n=0,score=0,missed=[],tried=false;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function show(){
+ const q=Q[n];tried=false;
+ const opts=shuffle([["P",q[2]],["I",q[3]],["H",q[4]]]);
+ app.innerHTML=`<div class="bar"><span>Sentence ${n+1} of ${Q.length}</span><span>${score} correct on the first try</span></div>
+ <div class="track"><i style="width:${n/Q.length*100}%"></i></div>
+ <div class="card"><p class="sent">${q[0].replace("___",`<span class="blank" id="bl">(${q[1]})</span>`)}</p>
+ <div class="opts">${opts.map(o=>`<button class="opt" data-k="${o[0]}">${o[1]}</button>`).join("")}</div>
+ <div id="fb" aria-live="polite"></div><div id="nx"></div></div>`;
+ app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>pick(b,q));
+}
+function pick(b,q){
+ const k=b.dataset.k,fb=document.getElementById("fb");
+ if(k===q[5]){
+  if(!tried){score++}else{missed.push(n)}
+  app.querySelectorAll(".opt").forEach(o=>o.disabled=true);
+  b.classList.add("good");
+  const bl=document.getElementById("bl");bl.textContent=b.textContent;bl.className="blank done "+k;
+  fb.innerHTML=`<div class="fb ok"><strong>Right: ${T[k][0].toLowerCase()} (${T[k][1]})</strong>Here, ${q[7]}</div>`;
+  document.getElementById("nx").innerHTML=`<button class="next" id="nb">${n+1<Q.length?"Next sentence":"See results"}</button>`;
+  const nb=document.getElementById("nb");nb.onclick=()=>{n++;n<Q.length?show():end()};nb.focus();
+ }else{
+  tried=true;b.disabled=true;b.classList.add("bad");
+  fb.innerHTML=`<div class="fb no"><strong>Not quite. Try another form.</strong>${T[k][2]} Look again at “${q[6]}”.</div>`;
+ }
+}
+function end(){
+ const m=missed.map(i=>{const q=Q[i],f=q[{P:2,I:3,H:4}[q[5]]];
+  return `<li>${q[0].replace("___","<b>"+f+"</b>")}<span>${T[q[5]][0]} (${T[q[5]][1]}): ${q[7]}</span></li>`}).join("");
+ app.innerHTML=`<div class="card"><p class="score">${score} of ${Q.length}</p>
+ <p>correct on the first try.${score===Q.length?" Excellent work.":""}</p>
+ ${m?`<p><b>Sentences to review</b></p><ul class="miss">${m}</ul>`:""}
+ <button class="again" id="ag">Practice again</button><button class="next" id="p2">Go to Part 2: translate</button></div>`;
+ document.getElementById("ag").onclick=()=>{n=0;score=0;missed=[];show()};
+ document.getElementById("p2").onclick=()=>go(2);
+}
+// [English, model, [[chunk, layer, preterite, imperfect, pluperfect, reason, infinitive]]]
+const V=[
+["When I arrived, my brother had already eaten.","Cuando llegué, mi hermano ya había comido.",[["arrived","P","llegué","llegaba","había llegado","arriving is an event in the story.","llegar"],["had already eaten","H","comió","comía","había comido","the meal was finished before I arrived, so it is backstory.","comer"]]],
+["While she was sleeping, the phone rang.","Mientras ella dormía, sonó el teléfono.",[["was sleeping","I","durmió","dormía","había dormido","sleeping was in progress, so it is background.","dormir"],["rang","P","sonó","sonaba","había sonado","the ring is the event that interrupted her.","sonar"]]],
+["Last night we watched a movie.","Anoche vimos una película.",[["watched","P",["vimos","miramos"],["veíamos","mirábamos"],["habíamos visto","habíamos mirado"],"last night points to one completed event.","ver"]]],
+["Every summer we visited my grandparents.","Cada verano visitábamos a mis abuelos.",[["visited","I","visitamos","visitábamos","habíamos visitado","every summer describes a habit.","visitar"]]],
+["She was tired because she hadn’t slept.","Estaba cansada porque no había dormido.",[["was tired","I","estuvo",["estaba","se sentía"],"había estado","a state or feeling is background.","estar"],["hadn’t slept","H","durmió","dormía","había dormido","not sleeping came before the moment we describe.","dormir"]]],
+["He opened the door and went in.","Abrió la puerta y entró.",[["opened","P","abrió","abría","había abierto","the first event in a chain.","abrir"],["went in","P",["entró","pasó"],["entraba","pasaba"],["había entrado","había pasado"],"the next event in the chain.","entrar"]]],
+["It was raining when we left.","Llovía cuando salimos.",[["was raining","I","llovió",["llovía","estaba lloviendo"],"había llovido","the weather sets the scene.","llover"],["left","P",["salimos","nos fuimos"],["salíamos","nos íbamos"],["habíamos salido","nos habíamos ido"],"leaving is the event.","salir"]]],
+["I didn’t know that you had already left.","No sabía que ya habías salido.",[["didn’t know","I","supe","sabía","había sabido","knowing is a background state (supe would mean “found out”).","saber"],["had already left","H",["saliste","te fuiste"],["salías","te ibas"],["habías salido","te habías ido"],"leaving happened before that moment.","salir"]]],
+["My mother cooked dinner and then we ate.","Mi madre cocinó la cena y luego comimos.",[["cooked","P","cocinó","cocinaba","había cocinado","a completed event.","cocinar"],["ate","P","comimos","comíamos","habíamos comido","the next event in the sequence.","comer"]]],
+["I was walking home when I saw an accident.","Caminaba a casa cuando vi un accidente.",[["was walking","I","caminé",["caminaba","iba caminando","iba","andaba"],"había caminado","walking was in progress.","caminar"],["saw","P","vi","veía","había visto","the sighting is the event that interrupted the walk.","ver"]]]
+];
+const f=x=>Array.isArray(x)?x:[x];
+const nm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z\s]/g," ").replace(/\s+/g," ").trim();
+const has=(a,x)=>(" "+a+" ").includes(" "+nm(x)+" ");
+const IX={P:2,I:3,H:4};
+function lay(a,v){return [v[1],..."PIH".split("").filter(k=>k!==v[1])].find(k=>f(v[IX[k]]).some(x=>has(a,x)))}
+let j=0,s2=0,miss2=[],tr=0;
+function show2(){
+ const it=DS[j];tr=0;
+ app.innerHTML=`<div class="bar"><span>${part===3?"Story line":"Translation"} ${j+1} of ${DS.length}</span><span>${s2} correct on the first try</span></div><div class="track"><i style="width:${j/DS.length*100}%"></i></div>
+ <div class="card"><p class="sent">${it[0]}</p><div id="ly">${part===3?layerHTML(it):""}</div><div id="trw"><p class="note">Use: ${it[2].map(v=>v[6]).join(", ")}. I check your verbs; compare the rest with the model answer.</p>
+ <input id="ta" type="text" lang="es" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Your Spanish translation">
+ <div class="keys">${["á","é","í","ó","ú","ñ","¿","¡"].map(c=>`<button class="key" type="button">${c}</button>`).join("")}</div>
+ <button class="next" id="ck">Check</button></div><div id="fb" aria-live="polite"></div><div id="nx"></div></div>`+storyHTML(j);
+ const ta=document.getElementById("ta");
+ app.querySelectorAll(".key").forEach(b=>b.onclick=()=>{const s=ta.selectionStart,e=ta.selectionEnd;ta.setRangeText(b.textContent,s,e,"end");ta.focus()});
+ document.getElementById("ck").onclick=check;ta.onkeydown=e=>{if(e.key==="Enter")check()};ta.focus();
+ if(part===3){document.getElementById("trw").hidden=true;layerStep(it)}
+}
+function check(){
+ const ta=document.getElementById("ta"),raw=ta.value.normalize("NFC").trim();
+ if(!raw||!document.getElementById("ck"))return;
+ const a=nm(raw),it=DS[j],fb=document.getElementById("fb"),acc=[];let ok=true;
+ const li=it[2].map(v=>{const g=lay(a,v);
+  if(g===v[1]){const x=f(v[IX[g]]).find(x=>has(a,x));if(!raw.toLowerCase().includes(x.toLowerCase()))acc.push(x);return `<li>✓ <b>${v[0]}</b>: ${T[g][1]}; ${v[5]}</li>`}
+  ok=false;
+  return g?`<li>✗ <b>${v[0]}</b>: your form of ${v[6]} looks like the ${T[g][1]}. ${T[g][2]} Which layer is this verb?</li>`:`<li>✗ <b>${v[0]}</b>: I can’t find a form of ${v[6]}. Check that you have conjugated it.</li>`}).join("");
+ if(ok){
+  if(tr===0)s2++;else miss2.push(j);
+  fb.innerHTML=`<div class="fb ok"><strong>Verbs correct</strong><ul class="vl">${li}</ul>${acc.length?`<p>Check the accent: ${acc.join(", ")}.</p>`:""}<p class="model">Model: ${md(it[1])}</p></div>`;
+  ta.disabled=true;document.getElementById("ck").remove();const sy=document.getElementById("sty");if(sy)sy.outerHTML=storyHTML(j+1);
+  document.getElementById("nx").innerHTML=`<button class="next" id="nb">${j+1<DS.length?"Next translation":"See results"}</button>`;
+  const nb=document.getElementById("nb");nb.onclick=()=>{j++;j<DS.length?show2():end2()};nb.focus();
+ }else{
+  tr++;
+  fb.innerHTML=`<div class="fb no"><strong>Not quite. Edit your answer and check again.</strong><ul class="vl">${li}</ul>${tr>1?`<button class="link" id="sm">Show model answer</button>`:""}</div>`;
+  const sm=document.getElementById("sm");if(sm)sm.onclick=()=>{sm.outerHTML=`<p class="model">Model: ${md(it[1])}</p>`};
+ }
+}
+function end2(){
+ const r=miss2.map(i=>`<li>${DS[i][0]}<span>${md(DS[i][1])}</span></li>`).join("");
+ app.innerHTML=`<div class="card"><p class="score">${s2} of ${DS.length}</p><p>${part===3?"story lines":"translations"} with correct verbs on the first try.${s2===DS.length?" Excellent work.":""}</p>${r?`<p><b>To review</b></p><ul class="miss">${r}</ul>`:""}<button class="again" id="ag2">Practice again</button>${part===2?`<button class="next" id="p3">Part 3: build a story</button>`:""}</div>`+(part===3?`<div class="story"><h2>The whole story</h2>${DS.map(d=>md(d[1])).join(" ")}</div>`:"");
+ const b3=document.getElementById("p3");if(b3)b3.onclick=()=>go(3);
+ document.getElementById("ag2").onclick=()=>{j=0;s2=0;miss2=[];show2()};
+}
+const W=[
+["Once upon a time (<i>érase una vez</i>), a girl named Cinderella lived with her stepmother.","{I|Érase} una vez una chica llamada Cenicienta que {I|vivía} con su madrastra.",[["lived","I","vivió","vivía","había vivido","this sets the scene, as story openers like érase una vez do.","vivir"]]],
+["Her stepmother was mean, and Cinderella worked every day.","Su madrastra {I|era} mala y Cenicienta {I|trabajaba} todos los días.",[["was mean","I","fue","era","había sido","a description of the scene.","ser"],["worked every day","I","trabajó","trabajaba","había trabajado","every day is a habit.","trabajar"]]],
+["Her father had died, so she was sad.","Su padre {H|había muerto}, por eso {I|estaba} triste.",[["had died","H","murió","moría","había muerto","it happened before the story began, so it is backstory.","morir"],["was sad","I","estuvo",["estaba","se sentía"],"había estado","a feeling is background.","estar"]]],
+["One day, the king invited everyone to a party.","Un día, el rey {P|invitó} a todos a una fiesta.",[["invited","P","invitó","invitaba","había invitado","un día introduces one event.","invitar"]]],
+["Cinderella wanted to go, but she didn’t have a dress.","Cenicienta {I|quería} ir, pero no {I|tenía} vestido.",[["wanted","I","quiso","quería","había querido","a wish is background.","querer"],["didn’t have","I","tuvo","tenía","había tenido","a situation, not an event.","tener"]]],
+["That night, a fairy appeared and gave her a beautiful dress.","Esa noche, {P|apareció} un hada y le {P|dio} un vestido bonito.",[["appeared","P","apareció","aparecía","había aparecido","one event in a chain.","aparecer"],["gave","P","dio","daba","había dado","the next event in the chain.","dar"]]],
+["Everyone was dancing when Cinderella arrived.","Todos {I|bailaban} cuando Cenicienta {P|llegó}.",[["was dancing","I","bailaron",["bailaban","estaban bailando"],"habían bailado","the dancing was already in progress.","bailar"],["arrived","P","llegó","llegaba","había llegado","arriving is the event.","llegar"]]],
+["The prince looked at her and fell in love.","El príncipe la {P|miró} y se {P|enamoró}.",[["looked at","P","miró","miraba","había mirado","an event.","mirar"],["fell in love","P",["se enamoró","enamoró"],["se enamoraba","enamoraba"],["se había enamorado","había enamorado"],"the next event.","enamorarse"]]],
+["At midnight, she ran out and lost a shoe.","A medianoche, ella {P|salió corriendo} y {P|perdió} un zapato.",[["ran out","P",["salió","corrió","se fue"],["salía","corría","se iba"],["había salido","había corrido","se había ido"],"events in a chain.","salir"],["lost","P","perdió","perdía","había perdido","the next event.","perder"]]],
+["The next day, the prince went to every house because he had found the shoe.","Al día siguiente, el príncipe {P|fue} a todas las casas porque {H|había encontrado} el zapato.",[["went","P","fue","iba","había ido","one event on the next day.","ir"],["had found","H","encontró","encontraba","había encontrado","he found it before that day, so it is backstory.","encontrar"]]],
+["Cinderella tried on the shoe, and it fit.","Cenicienta se {P|probó} el zapato y le {P|quedó} bien.",[["tried on","P",["se probó","probó"],["se probaba","probaba"],["se había probado","había probado"],"one completed event.","probarse"],["fit","P",["quedó","sirvió"],["quedaba","servía"],["había quedado","había servido"],"the result, one more event.","quedar"]]],
+["They got married that summer.","Ellos se {P|casaron} ese verano.",[["got married","P",["se casaron","casaron"],["se casaban","casaban"],["se habían casado","habían casado"],"one completed event.","casarse"]]]
+];
+const layerHTML=it=>`<p class="note">First, decide which layer each verb belongs to.</p>`+it[2].map((v,i)=>`<div class="lrow" data-i="${i}"><p class="lq"><b>${v[0]}</b></p><div class="lb">${"IPH".split("").map(k=>`<button class="lbtn ${k}" data-k="${k}">${T[k][0]}</button>`).join("")}</div><p class="lfb" aria-live="polite"></p></div>`).join("");
+function layerStep(it){
+ let done=0;
+ document.querySelectorAll(".lrow").forEach(r=>{const v=it[2][r.dataset.i],fb=r.querySelector(".lfb");
+  r.querySelectorAll(".lbtn").forEach(b=>b.onclick=()=>{const k=b.dataset.k;
+   if(k===v[1]){r.querySelectorAll(".lbtn").forEach(x=>x.disabled=true);b.classList.add("good");fb.textContent="Yes: "+T[k][0].toLowerCase()+". "+v[5][0].toUpperCase()+v[5].slice(1);
+    if(++done===it[2].length){document.getElementById("trw").hidden=false;document.getElementById("ta").focus()}}
+   else{b.disabled=true;b.classList.add("bad");fb.textContent=T[k][2]+" Try another layer."}})})
+}
+const md=s=>s.replace(/\{([PIH])\|([^}]*)\}/g,(m,k,t)=>`<span class="v ${k}">${t}</span>`);
+const storyHTML=k=>part===3?`<div id="sty" class="story"><h2>The story so far</h2>${DS.slice(0,k).map(d=>md(d[1])).join(" ")||"<em>Your story starts here.</em>"}</div>`:"";
+const st={2:[0,0,[]],3:[0,0,[]]};let part=0,DS=V;
+function go(p){
+ if(part>=2)st[part]=[j,s2,miss2];
+ part=p;
+ [1,2,3].forEach(k=>document.getElementById("tab"+k).setAttribute("aria-selected",k===p));
+ if(p===1){n>=Q.length?end():show();return}
+ DS=p===2?V:W;[j,s2,miss2]=st[p];
+ j>=DS.length?end2():show2();
+}
+document.getElementById("tab1").onclick=()=>go(1);
+document.getElementById("tab2").onclick=()=>go(2);
+document.getElementById("tab3").onclick=()=>go(3);
+go(1);
+</script>
+</body>
+</html>
